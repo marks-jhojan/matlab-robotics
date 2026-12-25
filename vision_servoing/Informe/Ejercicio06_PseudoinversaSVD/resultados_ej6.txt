@@ -1,0 +1,129 @@
+EJERCICIO 6 - IDENTIDAD DE LA PSEUDOINVERSA MEDIANTE SVD
+
+ENUNCIADO
+Demostrar la identidad:
+
+    J^{+T} J^+ = (J J^T)^(-1)
+
+utilizando la descomposicion en valores singulares.
+
+CONDICION NECESARIA
+Sea J una matriz de dimension m x n, con m menor o igual que n,
+y con rango fila completo, es decir, rango(J) = m.
+Esta condicion garantiza que todos los valores singulares son
+positivos y que la matriz J J^T es invertible.
+
+DEMOSTRACION MEDIANTE SVD
+
+Se utiliza la SVD compacta:
+
+    J = U Sigma V_r^T
+
+donde:
+    U^T U = I_m
+    V_r^T V_r = I_m
+    Sigma = diag(sigma_1,...,sigma_m)
+    sigma_i > 0
+
+La pseudoinversa de Moore-Penrose es:
+
+    J^+ = V_r Sigma^(-1) U^T
+
+Su transpuesta es:
+
+    J^{+T} = U Sigma^(-1) V_r^T
+
+Multiplicando ambos terminos:
+
+    J^{+T} J^+
+      = U Sigma^(-1) V_r^T V_r Sigma^(-1) U^T
+      = U Sigma^(-1) I_m Sigma^(-1) U^T
+      = U Sigma^(-2) U^T
+
+Por otra parte:
+
+    J J^T
+      = U Sigma V_r^T V_r Sigma U^T
+      = U Sigma^2 U^T
+
+Como U es ortogonal:
+
+    (J J^T)^(-1)
+      = (U Sigma^2 U^T)^(-1)
+      = U Sigma^(-2) U^T
+
+Por tanto:
+
+    J^{+T} J^+ = (J J^T)^(-1)
+
+La igualdad queda demostrada para matrices de rango fila completo.
+Si J pierde rango, J J^T no es invertible y debe emplearse su
+pseudoinversa en lugar de la inversa ordinaria.
+
+COMPROBACION NUMERICA
+
+Caso 1: punto_principal
+p = [512.000000 512.000000] pixeles, Z = 1.000000 m
+rango(J) = 2
+cond(JJ^T) = 1.000000000000e+00
+sigma_max = 1.131370849898e+03
+sigma_min = 1.131370849898e+03
+error absoluto = 1.839267433371e-22
+error relativo = 1.664714847427e-16
+error pinv-SVD = 0.000000000000e+00
+
+Caso 2: superior_izquierdo
+p = [220.000000 280.000000] pixeles, Z = 1.500000 m
+rango(J) = 2
+cond(JJ^T) = 1.217325000000e+00
+sigma_max = 1.137833306303e+03
+sigma_min = 1.031277093920e+03
+error absoluto = 4.735058123107e-22
+error relativo = 3.891277432613e-16
+error pinv-SVD = 1.242109631013e-19
+
+Caso 3: inferior_derecho
+p = [800.000000 720.000000] pixeles, Z = 2.500000 m
+rango(J) = 2
+cond(JJ^T) = 1.197200000000e+00
+sigma_max = 1.019753645544e+03
+sigma_min = 9.319914162695e+02
+error absoluto = 1.115662745159e-21
+error relativo = 7.437495591924e-16
+error pinv-SVD = 1.388720785226e-19
+
+Caso 4: punto_lateral
+p = [920.000000 450.000000] pixeles, Z = 4.000000 m
+rango(J) = 2
+cond(JJ^T) = 1.266106250000e+00
+sigma_max = 1.037583863225e+03
+sigma_min = 9.221214670530e+02
+error absoluto = 3.435977235364e-22
+error relativo = 2.292754333227e-16
+error pinv-SVD = 3.388131789017e-21
+
+CASO MOSTRADO EN LA FIGURA
+
+Caso: inferior_derecho
+
+J =
+ 7.48800000000000e+01  -9.03680000000000e+02   2.08000000000000e+02  -3.20000000000000e+02   0.00000000000000e+00   1.15200000000000e+02
+ 8.54080000000000e+02  -7.48800000000000e+01  -2.88000000000000e+02   0.00000000000000e+00  -3.20000000000000e+02   8.32000000000000e+01
+
+J^{+T}J^+ =
+ 1.02663964714209e-06  -9.00088712743527e-08
+-9.00088712743527e-08   1.08626090802894e-06
+
+(JJ^T)^(-1) =
+ 1.02663964714208e-06  -9.00088712743529e-08
+-9.00088712743529e-08   1.08626090802894e-06
+
+Diferencia =
+ 1.05879118406788e-21   1.98523347012727e-22
+ 1.98523347012727e-22  -2.11758236813575e-22
+
+CONCLUSION
+Los dos lados de la identidad producen numericamente la misma
+matriz. Las diferencias observadas son solamente errores de
+redondeo de punto flotante. La SVD muestra que ambos lados se
+reducen a la misma expresion U Sigma^(-2) U^T.

@@ -1,0 +1,12 @@
+EJERCICIO 7.3
+
+Caso a: PD, qd = escalon unitario, Tp = 0.
+La posicion alcanza la referencia en regimen permanente.
+
+Caso b: PD, qd = 0, Tp = 10.
+El movimiento se detiene, pero queda error permanente.
+Con los signos del modelo, el equilibrio teorico es q = -Tp/(K*Kp) = -10.
+
+Caso c: PID, qd = 0, Tp = 10.
+Se comparan Ki = 0.015, 0.025 y 1.
+La accion integral elimina el error permanente, pero modifica la rapidez y la sobreoscilacion.

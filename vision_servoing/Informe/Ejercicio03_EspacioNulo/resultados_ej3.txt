@@ -1,0 +1,58 @@
+EJERCICIO 3 - ESPACIO NULO DEL JACOBIANO DE DOS PUNTOS
+
+CONFIGURACION UTILIZADA
+P1 = [-0.750000 0.000000 2.000000] m
+P2 = [0.750000 0.000000 2.000000] m
+p1 = [212.000000 512.000000] pixeles
+p2 = [812.000000 512.000000] pixeles
+
+JACOBIANO APILADO J = [J1; J2]
+
+ 0.0000000000  -912.5000000000   0.0000000000  -400.0000000000   0.0000000000  -150.0000000000
+ 800.0000000000   0.0000000000   300.0000000000   0.0000000000  -400.0000000000   0.0000000000
+ 0.0000000000  -912.5000000000   0.0000000000  -400.0000000000   0.0000000000   150.0000000000
+ 800.0000000000   0.0000000000  -300.0000000000   0.0000000000  -400.0000000000   0.0000000000
+
+Rango de J: 4
+Numero de columnas: 6
+Dimension del espacio nulo: 2
+
+DERIVACION
+
+Los puntos se encuentran en x1 = -s, x2 = s, y1 = y2 = 0.
+Para cada punto, las ecuaciones de velocidad cero son:
+
+0 = -(1+s^2)*omega_y - v_x/Z + x_i*v_z/Z
+0 = omega_x - x_i*omega_z - v_y/Z
+
+Al restar las ecuaciones correspondientes a ambos puntos:
+
+v_z = 0
+omega_z = 0
+
+Las ecuaciones restantes son:
+
+v_y = Z*omega_x
+v_x = -Z*(1+s^2)*omega_y
+
+Quedan dos parametros libres: omega_x y omega_y.
+
+MOVIMIENTO NULO 1
+xi1 = [1 0 0 0 2.0000000000 0]^T
+Interpretacion: rotacion alrededor de la recta que une P1 y P2.
+Norma de J*xi1 = 0.000000000000e+00
+
+MOVIMIENTO NULO 2
+xi2 = [0 1 0 -2.2812500000 0 0]^T
+Interpretacion: rotacion alrededor de un eje paralelo a y,
+combinada con traslacion en x. Los puntos cambian de profundidad,
+pero sus coordenadas de imagen no cambian instantaneamente.
+Norma de J*xi2 = 0.000000000000e+00
+
+Error de comparacion con null(J): 3.767118294219e-16
+
+CONCLUSION
+El Jacobiano 4x6 tiene rango cuatro y un espacio nulo de
+dimension dos. Por tanto existen dos movimientos instantaneos
+independientes de la camara que no producen movimiento de los
+dos puntos en el plano de imagen.

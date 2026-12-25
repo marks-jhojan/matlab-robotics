@@ -1,0 +1,24 @@
+MODELO COMPACTO EJERCICIO 7.1
+
+1. Coloque estos archivos en la misma carpeta:
+   - inicializar_ej71_libro.m
+   - crear_modelo_ej71_libro.m
+
+2. En MATLAB ejecute:
+   inicializar_ej71_libro
+   crear_modelo_ej71_libro
+
+3. Se generara:
+   control_monoarticular_ej71_libro.slx
+
+4. Configuracion inicial:
+   actF1 = 1
+   actPID = 0
+   actF2 = 0
+   Tp = 0
+   nR = 1e-15
+
+5. Pulse Run y abra Scope_qd_q.
+
+La trayectoria senoidal aparece como alternativa visual, igual que en el libro,
+pero inicialmente no esta conectada. La trayectoria parabolica es la activa.

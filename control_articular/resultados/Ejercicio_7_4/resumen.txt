@@ -1,0 +1,9 @@
+EJERCICIO 7.4
+
+Datos comunes: qd = 1, Tp = 10, J = 1, B = 10, K = 1.
+
+Caso a: PID con Ki = 0.025 y F2 apagado.
+La integral compensa progresivamente la perturbacion.
+
+Caso b: PD con Ki = 0 y F2 activado.
+F2 aplica Tp/K y cancela la perturbacion desde el comienzo.

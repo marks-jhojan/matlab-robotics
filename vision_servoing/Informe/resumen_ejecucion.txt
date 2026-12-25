@@ -1,0 +1,30 @@
+CAPITULO 15 - RESUMEN DE EJECUCION
+
+Ejercicio 1: Ejercicio 1 - PBVS
+Estado: OK
+Detalle: Ejecutado correctamente
+
+Ejercicio 2: Ejercicio 2 - Campos de flujo optico
+Estado: OK
+Detalle: Ejecutado correctamente
+
+Ejercicio 3: Ejercicio 3 - Espacio nulo
+Estado: OK
+Detalle: Ejecutado correctamente
+
+Ejercicio 4: Ejercicio 4 - IBVS
+Estado: OK
+Detalle: Ejecutado correctamente
+
+Ejercicio 5: Ejercicio 5 - Jacobiano pan-tilt
+Estado: OK
+Detalle: Ejecutado correctamente
+
+Ejercicio 6: Ejercicio 6 - Identidad de la pseudoinversa
+Estado: OK
+Detalle: Ejecutado correctamente
+
+Ejercicio 7: Ejercicio 7 - End-point open-loop
+Estado: OK
+Detalle: Ejecutado correctamente
+

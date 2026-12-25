@@ -1,0 +1,101 @@
+EJERCICIO 5 - JACOBIANO DE IMAGEN PAN-TILT
+
+CONVENCION
+q = [q_pan q_tilt]^T
+pan: rotacion alrededor del eje y.
+tilt: rotacion alrededor del eje x.
+nu = [omega_x omega_y omega_z vx vy vz]^T.
+
+PUNTO UTILIZADO
+P = [0.3500000000 -0.2000000000 3.0000000000] m
+p = [605.3333333333 458.6666666667] pixeles
+
+JACOBIANO COMPLETO Jp
+
+-6.222222222222  -810.888888888889  -53.333333333333  -266.666666666667   0.000000000000   31.111111111111
+ 803.555555555555   6.222222222222  -93.333333333333   0.000000000000  -266.666666666667  -17.777777777778
+
+CASO 1: EJES POR EL CENTRO OPTICO
+
+nu = S_centro*qdot
+
+S_centro =
+ 0.000000000000   1.000000000000
+ 1.000000000000   0.000000000000
+ 0.000000000000   0.000000000000
+ 0.000000000000   0.000000000000
+ 0.000000000000   0.000000000000
+ 0.000000000000   0.000000000000
+
+J_pan_tilt = Jp*S_centro
+
+-810.888888888889  -6.222222222222
+ 6.222222222222   803.555555555555
+
+Como solamente se emplean las columnas rotacionales de Jp,
+el Jacobiano pan-tilt centrado no depende de la profundidad Z.
+
+Para una camara con focal isotropica f y coordenadas de imagen
+centradas u_bar y v_bar, el resultado es:
+
+J_pt_centro =
+[ -(f^2+u_bar^2)/f,       u_bar*v_bar/f ]
+[ -u_bar*v_bar/f,         (f^2+v_bar^2)/f ]
+
+CASO 2: PIVOTE DESPLAZADO
+
+El punto de giro se encuentra a 0.150000 m detras del centro optico.
+c_CQ = [0 0 -d]^T.
+
+La velocidad lineal del centro de la camara es:
+v_C = -omega x c_CQ.
+
+Para pan:
+v_pan = [0.1500000000 -0.0000000000 -0.0000000000]^T
+
+Para tilt:
+v_tilt = [0.0000000000 -0.1500000000 -0.0000000000]^T
+
+S_desplazado =
+ 0.000000000000   1.000000000000
+ 1.000000000000   0.000000000000
+ 0.000000000000   0.000000000000
+ 0.150000000000   0.000000000000
+-0.000000000000  -0.150000000000
+-0.000000000000  -0.000000000000
+
+J_pan_tilt_desplazado = Jp*S_desplazado
+
+-850.888888888889  -6.222222222222
+ 6.222222222222   843.555555555555
+
+El Jacobiano puede escribirse como:
+
+J_pt_desplazado(:,1) = Jp(:,2) + d*Jp(:,4)
+J_pt_desplazado(:,2) = Jp(:,1) - d*Jp(:,5)
+
+Por tanto aparecen columnas traslacionales. Estas columnas
+contienen terminos 1/Z, por lo que el Jacobiano pasa a depender
+de la profundidad del punto observado.
+
+VERIFICACION NUMERICA
+
+qdot = [0.2500000000 -0.1800000000]^T rad/s
+
+Caso centrado:
+Prediccion = [-201.602222222222 -143.084444444444] pixel/s
+Numerico = [-201.602222205111 -143.084444061969] pixel/s
+Error = 3.828575946825e-07
+
+Caso desplazado:
+Prediccion = [-211.602222222222 -150.284444444444] pixel/s
+Numerico = [-211.602223316731 -150.284444657700] pixel/s
+Error = 1.115091218212e-06
+
+CONCLUSION
+Cuando los ejes de pan y tilt atraviesan el centro optico,
+la camara realiza rotaciones puras y el Jacobiano reducido se
+forma seleccionando las columnas de omega_y y omega_x de Jp.
+Cuando el punto de giro esta desplazado, cada rotacion produce
+tambien una traslacion del centro optico. El Jacobiano reducido
+incluye entonces columnas traslacionales y depende de la profundidad.

@@ -1,0 +1,7 @@
+Literal,Caso,Focal_mm,OmegaX,OmegaY,OmegaZ,Vx,Vy,Vz,FlujoMedio_px,FlujoMaximo_px,FlujoCentroU_px,FlujoCentroV_px
+2a,rotacion_y,4,0,1,0,0,0,0,613.521657325088,972.534175851934,-400,0
+2a,rotacion_y,8,0,1,0,0,0,0,899.198803054734,1054.1497430631,-800,0
+2a,rotacion_y,20,0,1,0,0,0,0,2038.17823305932,2093.59647232412,-2000,0
+2b,traslacion_x_y,8,0,0,0,1,1,0,1131.37084989848,1131.37084989848,-800,-800
+2b,traslacion_x_z,8,0,0,0,1,0,1,842.57152700955,1285.35131384381,-800,0
+2b,traslacion_x_rotacion_z,8,0,0,1,1,0,0,842.57152700955,1285.35131384381,-800,0

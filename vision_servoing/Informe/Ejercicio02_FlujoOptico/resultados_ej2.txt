@@ -1,0 +1,21 @@
+EJERCICIO 2 - CAMPOS DE FLUJO OPTICO
+
+2a) EFECTO DE LA LONGITUD FOCAL
+Movimiento utilizado: rotacion unitaria alrededor del eje y.
+Focales analizadas: 4 mm, 8 mm y 20 mm.
+Con una focal pequena el campo presenta mayor curvatura.
+Al aumentar la focal el campo se vuelve mas uniforme y se aproxima
+al patron producido por una traslacion sobre el eje x.
+
+2b) MOVIMIENTOS COMPUESTOS
+Traslacion x + y:
+  Produce un desplazamiento aproximadamente diagonal.
+Traslacion x + z:
+  Combina un desplazamiento horizontal con un patron radial.
+Traslacion x + rotacion z:
+  Combina desplazamiento horizontal con circulacion alrededor
+  del punto principal.
+
+Los vectores fueron escalados de forma independiente en cada
+grafica para facilitar la observacion de sus direcciones.
+Las magnitudes reales del flujo se guardaron en resultados_ej2.csv.

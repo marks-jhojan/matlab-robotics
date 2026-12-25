@@ -1,0 +1,60 @@
+EJERCICIO 7 - END-POINT OPEN-LOOP VISUAL SERVO
+
+CONFIGURACION
+La camara permanece fija en el sistema mundo.
+Observa seis puntos no coplanares unidos al efector final y
+seis puntos equivalentes unidos al objeto objetivo.
+La pose relativa deseada es E_d_T_G = I, es decir, ambos
+marcos y sus grupos de puntos deben coincidir.
+
+7a) PBVS END-POINT OPEN-LOOP
+La camara estima C_T_E y C_T_G a partir de ambos grupos:
+
+    E_T_G = inv(C_T_E) * C_T_G
+    T_delta = E_T_G * inv(E_d_T_G)
+    W_T_E(k+1) = W_T_E(k) * interp(T_delta, lambda)
+
+Estado: converged
+Iteraciones: 83
+Error relativo final: 1.996249254319e-04 m, 8.145869385621e-05 rad
+
+7b) PBVS Y CALIBRACION
+correcto: estado=converged, iter=83, error verdadero=1.99624925e-04 m, 8.14586939e-05 rad, error estimado=1.99624880e-04 m
+focal_-10pct: estado=converged, iter=89, error verdadero=2.08050431e-04 m, 7.19732163e-05 rad, error estimado=1.91894833e-04 m
+principal_desplazado: estado=converged, iter=85, error verdadero=2.03530122e-04 m, 5.92565393e-05 rad, error estimado=1.98466597e-04 m
+focal_y_pp: estado=converged, iter=88, error verdadero=1.98628400e-04 m, 6.13714884e-05 rad, error estimado=1.86977882e-04 m
+
+En PBVS el error de calibracion afecta directamente la estimacion
+de ambas poses. El controlador puede considerar que termino aunque
+la pose relativa verdadera conserve un sesgo residual.
+
+7c) IBVS END-POINT OPEN-LOOP
+Las posiciones deseadas de los puntos del efector son las
+posiciones observadas de los puntos equivalentes del objetivo:
+
+    e = p_G - p_E
+    J_objeto = -J_camara(p_E,Z_E)
+    nu_E = lambda * pinv(J_objeto) * e
+
+El signo negativo aparece porque se mueve el objeto observado,
+no la camara. La velocidad se expresa en el marco fijo de la
+camara y se integra mediante multiplicacion por la izquierda.
+
+Estado: converged
+Iteraciones: 78
+Error de imagen final: 2.891042904255e-01 pixeles
+Error relativo final: 2.114351408342e-03 m, 1.291987621068e-03 rad
+
+7d) IBVS Y MODELO DE CAMARA
+correcto: estado=converged, iter=78, error imagen=2.89104290e-01 px, error verdadero=2.11435141e-03 m, 1.29198762e-03 rad
+focal_-10pct: estado=converged, iter=70, error imagen=2.91108697e-01 px, error verdadero=3.36229289e-03 m, 1.79856991e-03 rad
+principal_desplazado: estado=converged, iter=82, error imagen=2.84021348e-01 px, error verdadero=1.59017917e-03 m, 1.14019182e-03 rad
+focal_y_pp: estado=converged, iter=77, error imagen=2.84278821e-01 px, error verdadero=1.77690278e-03 m, 1.22232229e-03 rad
+
+IBVS utiliza el modelo de camara solamente para convertir el error
+de imagen en velocidad. Una calibracion moderadamente incorrecta
+puede modificar la trayectoria, el numero de iteraciones y el
+esfuerzo de control, pero la realimentacion visual puede mantener
+un error final pequeno si el sistema conserva estabilidad.
+
+Los valores completos se encuentran en resultados_ej7.csv.

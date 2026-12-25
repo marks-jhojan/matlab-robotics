@@ -1,0 +1,12 @@
+EJERCICIO 7.2
+
+Control utilizado: solamente F1.
+
+Caso a: nR = 1e-15, Tp = 0.
+Se espera coincidencia entre qd y q.
+
+Caso b: nR = 1e-15, Tp = 10.
+La perturbacion no es compensada porque PID y F2 estan apagados.
+
+Caso c: nR = 0.5, Tp = 0.
+La inversion del modelo deja de ser exacta y aparece error.

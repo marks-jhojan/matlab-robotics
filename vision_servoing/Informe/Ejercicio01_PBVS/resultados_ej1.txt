@@ -1,0 +1,26 @@
+EJERCICIO 1 - POSITION-BASED VISUAL SERVOING
+
+Archivos graficos seleccionados para el informe: 5.
+
+1a) Variacion de parametros
+  Lambda con menos iteraciones: 0.30 (33 iteraciones).
+  Lambda con menor error traslacional final: 0.30 (1.8937e-05 m).
+  El archivo 02_ej1a_pose_ruido.png muestra la dependencia con la pose
+  inicial y el deterioro de precision al aumentar el ruido de pixel.
+
+1b) Marcador fiducial
+  Estado: max_iterations. Iteraciones: 320.
+  Error final: 0.00161422 m y 0.00246198 rad.
+  Se emplearon las cuatro esquinas conocidas de un marcador de 0.180 m.
+
+1c) Intrinsecos incorrectos
+  El CSV contiene el error final para focal y punto principal incorrectos.
+  La figura 04_ej1c_intrinsecos.png resume el sesgo final.
+
+1d) EKF-PBVS
+  Estado: max_iterations. Iteraciones: 320.
+  Error final del control: 0.0024385 m y 0.00212662 rad.
+  Traza final de covarianza: 1.53987e-05.
+  Norma final de innovacion: 3.70158.
+
+La tabla completa de valores numericos se encuentra en resultados_ej1.csv.

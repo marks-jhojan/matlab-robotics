@@ -1,0 +1,26 @@
+EJERCICIO 4 - IMAGE-BASED VISUAL SERVOING
+
+4a) Se compararon ganancias escalares y una matriz diagonal.
+4b) Se implemento la saturacion de la norma de velocidad.
+4c) Se agrego ruido gaussiano a las coordenadas de imagen.
+4d) Se probaron poses iniciales y referencias diferentes.
+4e) Se compararon entre 3 y 10 puntos y cuatro estrategias.
+4f) Se utilizo una referencia rectangular no realizable.
+4g) Se intercambiaron dos correspondencias de puntos.
+4h) Se calculo el Jacobiano con focal incorrecta.
+4i) Se implemento la ecuacion de segundo orden 15.15.
+4j) Se genero una referencia lateral senoidal.
+4k) Se apilaron Jacobianos de dos camaras estereo.
+4l) Se simulo una imagen planar mediante homografia.
+4m) SURF se detecto en cada imagen, las correspondencias se
+    filtraron mediante RANSAC y se uso profundidad por punto.
+
+RESULTADO DEL LITERAL 4m
+Estado: max_iterations
+Iteraciones: 160
+Error RMS final: 7.094933 pixeles
+Error final de posicion: 0.040347133 m
+Error final de orientacion: 0.037595672 rad
+Correspondencias finales: 60
+
+Los valores completos estan en resultados_ej4.csv.
